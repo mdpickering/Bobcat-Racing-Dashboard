@@ -212,6 +212,43 @@ tbody tr:hover {
   }
 }
 
+/* Printing (and "Save as PDF"): the light theme, whatever theme is on screen, landscape pages, and background colours kept so chart bars and
+   shading still print. The app's menus are hidden with Tailwind's print: variant in AppShell and on the pages that offer a Print button. */
+@media print {
+  @page {
+    size: landscape;
+    margin: 10mm;
+  }
+  :root:root {
+    --bg: 255 255 255;
+    --surface: 255 255 255;
+    --surface-raised: 241 245 249;
+    --border: 203 213 225;
+    --text-primary: 15 23 42;
+    --text-secondary: 51 65 85;
+    --text-muted: 71 85 105;
+    --accent: 146 100 0;
+    --accent-blue: 40 96 145;
+    --status-success: 21 128 61;
+    --status-warning: 161 98 7;
+    --status-danger: 185 28 28;
+    --status-info: 29 78 216;
+  }
+  body {
+    background: #fff;
+  }
+  .print-exact,
+  .print-exact * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  /* a chart row or table row should not be split across two pages */
+  tr,
+  li {
+    break-inside: avoid;
+  }
+}
+
 /* Inline meta lists (subsystem · category): the dot sits after every item but the last, so wrapping never leaves one at the start of a line. */
 .meta-dots > :not(:last-child)::after {
   content: '·';

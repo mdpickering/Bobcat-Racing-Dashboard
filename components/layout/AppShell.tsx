@@ -73,8 +73,8 @@ export default function AppShell({ profile, available, startWorkspace, navLevel,
       >
         Skip to main content
       </a>
-      <div data-workspace={workspace} className="flex h-screen overflow-hidden bg-bg text-text-primary">
-        <div className="hidden md:block">
+      <div data-workspace={workspace} className="flex h-screen overflow-hidden bg-bg text-text-primary print:block print:h-auto print:overflow-visible">
+        <div className="hidden md:block print:hidden">
           <Sidebar profile={profile} workspace={workspace} available={available} navLevel={navLevel} showSwitcher collapsible collapsed={collapsed} onToggleCollapsed={toggleSidebar} />
         </div>
 
@@ -95,14 +95,16 @@ export default function AppShell({ profile, available, startWorkspace, navLevel,
           </div>
         )}
 
-        <div className="flex min-w-0 flex-1 flex-col">
-          <Header profile={profile} workspace={workspace} available={available} onOpenMobileNav={() => setMobileOpen(true)} />
+        <div className="flex min-w-0 flex-1 flex-col print:block">
+          <div className="print:hidden">
+            <Header profile={profile} workspace={workspace} available={available} onOpenMobileNav={() => setMobileOpen(true)} />
+          </div>
           {/* overscroll-contain: <main> is the one real scroll container (the shell above is h-screen/overflow-hidden).
               Without this, once main's own content is fully scrolled, further wheel input "chains" to the outer
               document — and on pages where html/body end up with a sliver of their own scrollable slack (e.g. tall
               two-column grids like /operations), that chaining lets you scroll into empty space below the shell
               entirely. This only stops that hand-off; it does not hide or clip any real content. */}
-          <main id="main-content" tabIndex={-1} className="flex-1 overflow-y-auto overscroll-contain scrollbar-thin p-4 outline-none md:p-6">{children}</main>
+          <main id="main-content" tabIndex={-1} className="flex-1 overflow-y-auto overscroll-contain scrollbar-thin p-4 outline-none md:p-6 print:overflow-visible print:p-0">{children}</main>
         </div>
       </div>
       </TooltipProvider>

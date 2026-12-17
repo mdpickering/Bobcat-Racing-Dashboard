@@ -3,7 +3,15 @@ import { updateSession } from '@/lib/supabase/middleware'
 
 const AUTH_PATHS = ['/login', '/signup', '/pending-approval', '/deactivated']
 
+// The public demo (app/demo) shows sample data only and never reads the database, so it needs no session. It is let
+// through before any Supabase call; every other path keeps the checks below unchanged.
+function isDemoPath(pathname: string): boolean {
+  return pathname === '/demo' || pathname.startsWith('/demo/')
+}
+
 export async function middleware(request: NextRequest) {
+  if (isDemoPath(request.nextUrl.pathname)) return NextResponse.next()
+
   const { response, user, supabase } = await updateSession(request)
   const pathname = request.nextUrl.pathname
 
